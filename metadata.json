@@ -1,0 +1,6 @@
+{
+  "name": "琴韵排课 · Piano Studio",
+  "description": "面向钢琴教师的智能排课与课时管理系统：支持学员自选时段排课、周课表生成、调课记录追踪、已上课台账与剩余课时预警提醒。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

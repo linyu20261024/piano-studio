@@ -1,11 +1,28 @@
-<div align="center">
+# 琴韵排课 · Piano Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+面向独立钢琴教师的纯前端静态排课与课时管理系统，无需登录、无需后端服务器，专为手机触控优先优化并兼顾电脑端大屏排课，可直接托管于 **GitHub Pages**。
 
-  <h1>Built with AI Studio</h2>
+> **隐私与纯净仓库声明**：仓库内不包含任何初始演示或学员隐私数据，首次打开为空白工作台，您可通过界面录入或使用 Excel (`.xlsx`) 导入真实学员与课表数据。
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 核心功能
+- **手机端优先操作体验**：手机端配备固定底部拇指导航栏、单日垂直日程视图、底抽屉式弹窗与 ≥44px 大触控按钮；电脑端自动展示周一至周日全周二维时间表。
+- **学员档案与自选时段**：记录每位学员的钢琴程度、单节时长（30/45/60/90 分钟）、每周课次、课时包总量及周一至周日自选可用时段。
+- **智能排课与周课表生成**：依据学员自选时段（优先安排可选范围较窄的学员），自动避开已有排课与时间冲突，一键生成周课表并支持手动加课/微调。
+- **调课记录与已上课台账**：支持「调课改期」「另约补课」与「请假停课」并自动记入变更台账；打卡完成后自动沉淀到「已上课记录」并扣减剩余课时。
+- **剩余课时预警与微信提醒**：低于预警阈值自动汇总至提醒中心，一键复制微信家长提醒文案或登记续费加课。
+- **Excel (`.xlsx`) 双向导入导出**：
+  - **全量备份与跨设备迁移**：一键导出包含「学员档案与自选时段」「排课与上课记录」「调课与请假记录」「工作室设置」的完整多工作表 `.xlsx` 文件，换手机或清缓存时导入即可恢复。
+  - **批量导入模板**：支持下载空白「学员导入表」`.xlsx` 模板批量录入学员后直接导入。
+  - **上课明细导出**：支持单独导出「已上课记录」`.xlsx` 用于对账。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## GitHub 仓库上传与自动同步部署（GitHub Pages）
+仓库已内置 `.github/workflows/deploy.yml`：
+1. 在 GitHub 上创建一个新仓库（Public 或开启 Pages 的仓库），将本地代码推送至 `main`（或 `master`）分支。
+2. 在 GitHub 仓库页面进入 **Settings → Pages**，在 **Build and deployment → Source** 中选择 **GitHub Actions**。
+3. 后续每次本地修改代码后只需 `git push` 至 `main` 分支，GitHub Actions 会自动执行类型检查、构建并同步发布最新网页（也可在 Actions 页面手动触发 `workflow_dispatch`）。
 
-</div>
+### 已针对性处理的 GitHub Actions 流水线细节
+- `vite.config.ts` 已配置 `base: './'`，兼容 `https://<user>.github.io/<repo>/` 子路径部署。
+- `.github/workflows/deploy.yml` 已声明 `pages: write` 与 `id-token: write` 权限，确保 `deploy-pages` 正常发布。
+- 依赖安装自动适配仓库是否包含 `package-lock.json`（有则 `npm ci`，无则 `npm install`）。
+- 构建前自动运行 `npm run lint`（`tsc --noEmit`）校验类型，并在产物目录保留 `.nojekyll` 防止静态资源被 Jekyll 过滤。
